@@ -12,7 +12,8 @@ const messages = {
 } as const;
 
 export default getRequestConfig(async ({locale, requestLocale}) => {
-  const resolvedLocale = locale ?? await requestLocale;
+  const resolved = locale ?? (await requestLocale) ?? routing.defaultLocale;
+  const resolvedLocale = resolved as (typeof routing.locales)[number];
 
   if (!routing.locales.includes(resolvedLocale)) {
     notFound();
