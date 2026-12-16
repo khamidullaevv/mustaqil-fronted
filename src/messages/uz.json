@@ -1,0 +1,15 @@
+{
+  "nav": {
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "logout": "Chiqish",
+    "dashboard": "Boshqaruv paneli",
+    "subjects": "Fanlar",
+    "progress": "Taraqqi",
+    "leaderboard": "Reyting"
+  },
+  "common": {
+    "loading": "Yuklanmoqda...",
+    "error": "Xatolik yuz berdi"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "nav": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "dashboard": "Dashboard",
+    "subjects": "Subjects",
+    "progress": "Progress",
+    "leaderboard": "Leaderboard"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred"
+  }
+}
