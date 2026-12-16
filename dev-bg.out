@@ -1,0 +1,14 @@
+
+> frontend@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://172.30.64.1:3000
+✓ Ready in 746ms
+✓ Running next.config.mjs took 43ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: "\\\\?\\C:\\Users\\Yusufbek\\Desktop\\frontend\\node_modules\\shadcn").
+ GET / 200 in 887ms (next.js: 385ms, application-code: 502ms)
