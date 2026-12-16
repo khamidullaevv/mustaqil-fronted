@@ -10,7 +10,8 @@ import {
 } from 'react';
 import { clearToken, getToken, isAuthenticated, setToken } from '@/lib/auth';
 import { getMe, login, register } from '@/lib/api';
-import type { AuthResponse, LoginInput, RegisterInput, User } from '@/lib/types';
+import type { AuthResponse, User } from '@/lib/types';
+import type { LoginInput, RegisterInput } from '@/lib/api';
 
 interface AuthContextType {
   user: User | null;
