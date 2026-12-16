@@ -11,6 +11,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
 }
 
+// Opt out of instant shell navigation since this page reads `params` to set the
+// request locale. Keeps navigations between locales reliable.
+export const instant = false;
+
 export default async function LocalePage({
   params,
 }: {
