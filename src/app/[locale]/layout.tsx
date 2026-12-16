@@ -1,8 +1,9 @@
-import {NextIntlClientProvider} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {hasLocale} from 'next-intl';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
+import {Providers} from '@/components/providers';
+import {AuthProvider} from '@/context/auth-context';
 
 type Props = {
   children: React.ReactNode;
@@ -25,6 +26,8 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <NextIntlClientProvider>{children}</NextIntlClientProvider>
+    <Providers locale={locale}>
+      <AuthProvider>{children}</AuthProvider>
+    </Providers>
   );
 }
