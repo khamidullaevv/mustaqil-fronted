@@ -16,13 +16,17 @@ const queryClient = new QueryClient({
 export function Providers({
   children,
   locale,
+  messages,
 }: {
   children: ReactNode;
   locale: string;
+  messages: any;
 }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <NextIntlClientProvider locale={locale}>{children}</NextIntlClientProvider>
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        {children}
+      </NextIntlClientProvider>
     </QueryClientProvider>
   );
 }
