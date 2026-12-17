@@ -1,42 +1,85 @@
-import { setRequestLocale } from 'next-intl/server';
-import { getTranslations } from 'next-intl/server';
-import { hasLocale } from 'next-intl';
-import { notFound } from 'next/navigation';
-import { routing } from '@/i18n/routing';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PrivateRoute } from '@/components/private-route';
+import { useQuery } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
+import { getSubjects } from '@/lib/api';
+import { Subject } from '@/lib/types';
+import { Card, CardContent, CardHeader, CardTitle, Badge } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { useAuth } from '@/context/auth-context';
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [{ locale: 'uz' }, { locale: 'ru' }, { locale: 'en' }];
 }
 
-export default async function LocalePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
+export default function SubjectsPage() {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['subjects'],
+    queryFn: () => getSubjects(),
+    staleTime: 60 * 1000,
+  });
 
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  if (isLoading) {
+    return (
+      <div className='grid grid-cols-1 gap-4 py-8 max-w-2xl mx-auto'>
+        <div className='col-span-2 col-span-3 col-span-4 h-64 bg-zinc-200 rounded-xl animate-bounce' />
+        <div className='col-span-2 col-span-3 col-span-4 h-64 bg-zinc-200 rounded-xl animate-bounce' />
+        <div className='col-span-2 col-span-3 col-span-4 h-64 bg-zinc-200 rounded-xl animate-bounce' />
+      </div>
+    );
   }
 
-  setRequestLocale(locale);
+  if (isError) {
+    return (
+      <div className='p-6 text-center text-destructive'>
+        <p>Failed to load subjects</p>
+      </div>
+    );
+  }
 
-  const t = await getTranslations('nav');
+  const subjects = data?.subjects || [];
+
+  if (!subjects.length) {
+    return (
+      <div className='p-6 text-center'>
+        <p className='text-zinc-600'>No subjects available yet</p>
+        <p className='text-sm text-zinc-500'>Answer your first question to see subjects</p>
+      </div>
+    );
+  )
 
   return (
-    <PrivateRoute locale={locale}>
-      <div className="flex items-center justify-center min-h-screen bg-zinc-50 p-4">
-        <Card className="w-full max-w-md">
+    <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 py-8 max-w-3xl mx-auto'>
+      {subjects.map((subject) => (
+        <Link
+          key={subject.id}
+          href={\/\/topics/\}
+          className='group rounded-xl bg-card border border-border p-4 hover:bg-accent/5 transition-colors'
+        >
           <CardHeader>
-            <CardTitle className="text-center">{t('subjects')}</CardTitle>
+            <CardTitle className='text-lg'>{subject.name}</CardTitle>
           </CardHeader>
-          <CardContent className="text-center">
-            <p className="text-zinc-600 text-sm">Subjects page placeholder</p>
+          <CardContent className='space-y-2'>
+            <p className='text-sm text-zinc-600'>{subject.description}</p>
+            <div className='flex items-center gap-2'>
+              <Badge variant='secondary' className='text-xs'>
+                {subject.topic_count} topics
+              </Badge>
+              <Button variant='outline' size='sm' className='flex-1'>
+                Select
+              </Button>
+              <a
+                href={\/\/topics/\}
+                className='text-sm text-primary hover:text-primary-foreground'
+              >
+                View topics
+              </a>
+            </div>
           </CardContent>
-        </Card>
-      </div>
-    </PrivateRoute>
+        </Link>
+      ))}
+    </div>
   );
 }
