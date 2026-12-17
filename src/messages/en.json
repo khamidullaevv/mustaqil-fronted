@@ -10,15 +10,22 @@
   },
   "auth": {
     "register": "Register",
+    "login": "Login",
     "username": "Username",
     "email": "Email",
     "password": "Password",
     "register_button": "Create account",
-    "login_link": "Already have an account? Login"
+    "login_button": "Login",
+    "login_link": "Already have an account? Login",
+    "register_link": "Don't have an account? Register"
+  },
+  "auth_error": {
+    "invalid_credentials": "Invalid credentials"
   },
   "validation": {
     "username_required": "Username is required",
-    "password_min": "Password must be at least 8 characters"
+    "password_min": "Password must be at least 8 characters",
+    "password_required": "Password is required"
   },
   "common": {
     "loading": "Loading...",

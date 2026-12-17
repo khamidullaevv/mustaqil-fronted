@@ -10,15 +10,22 @@
   },
   "auth": {
     "register": "Регистрация",
+    "login": "Войти",
     "username": "Имя пользователя",
     "email": "Электронная почта",
     "password": "Пароль",
     "register_button": "Создать аккаунт",
-    "login_link": "Уже есть аккаунт? Войти"
+    "login_button": "Войти",
+    "login_link": "Уже есть аккаунт? Войти",
+    "register_link": "Нет аккаунта? Зарегистрироваться"
+  },
+  "auth_error": {
+    "invalid_credentials": "Неверный логин или пароль"
   },
   "validation": {
     "username_required": "Имя пользователя обязательно",
-    "password_min": "Пароль должен быть не менее 8 символов"
+    "password_min": "Пароль должен быть не менее 8 символов",
+    "password_required": "Пароль обязателен"
   },
   "common": {
     "loading": "Загрузка...",
