@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, LogIn, UserPlus } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import LanguageSwitcher from './language-switcher';
@@ -21,28 +21,20 @@ interface NavTranslations {
   leaderboard: string;
   login: string;
   logout: string;
+  register: string;
 }
 
 export default function Header({ nav }: { nav: NavTranslations }) {
   const { user, logout, isAuthenticated, isLoading } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // While the auth state is hydrating, show neither login nor logout.
+  // While the auth state is hydrating, show a minimal header.
   if (isLoading) {
     return (
       <header className="sticky top-0 z-50 border-b border-border bg-background">
         <div className="flex h-12 items-center justify-between px-4">
           <span className="text-lg font-bold tracking-tight">Mustaqil</span>
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.key}
-                href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {nav[link.key]}
-              </Link>
-            ))}
             <LanguageSwitcher />
           </div>
         </div>
@@ -58,32 +50,49 @@ export default function Header({ nav }: { nav: NavTranslations }) {
         </div>
 
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.key}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {nav[link.key]}
-            </Link>
-          ))}
-          <LanguageSwitcher />
           {isAuthenticated ? (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={logout}
-              className="h-8 px-3 text-sm"
-            >
-              {nav.logout}
-            </Button>
-          ) : (
-            <Link href="/login">
-              <Button variant="outline" size="sm" className="h-8 px-3 text-sm">
-                {nav.login}
+            <>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.key}
+                  href={link.href}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {nav[link.key]}
+                </Link>
+              ))}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={logout}
+                className="h-8 px-3 text-sm"
+              >
+                {nav.logout}
               </Button>
-            </Link>
+            </>
+          ) : (
+            <>
+              <Link href="/login">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 px-3 text-sm"
+                >
+                  <LogIn className="mr-2 h-4 w-4" /> {nav.login}
+                </Button>
+              </Link>
+              <Link href="/register">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 px-3 text-sm"
+                >
+                  <UserPlus className="mr-2 h-4 w-4" /> {nav.register}
+                </Button>
+              </Link>
+            </>
           )}
+          <LanguageSwitcher />
         </div>
 
         <button
@@ -98,25 +107,46 @@ export default function Header({ nav }: { nav: NavTranslations }) {
       {isMenuOpen && (
         <div className="md:hidden border-b border-border bg-background">
           <div className="flex flex-col gap-2 px-4 py-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.key}
-                href={link.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {nav[link.key]}
-              </Link>
-            ))}
+            {isAuthenticated ? (
+              <>
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.key}
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {nav[link.key]}
+                  </Link>
+                ))}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={logout}
+                  className="w-full text-sm"
+                >
+                  {nav.logout}
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {nav.login}
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {nav.register}
+                </Link>
+              </>
+            )}
             <LanguageSwitcher />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={logout}
-              className="w-full text-sm"
-            >
-              {nav.logout}
-            </Button>
           </div>
         </div>
       )}

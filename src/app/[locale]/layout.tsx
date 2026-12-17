@@ -46,6 +46,7 @@ export default async function LocaleLayout({
     leaderboard: t('leaderboard'),
     login: t('login'),
     logout: t('logout'),
+    register: t('register'),
   };
 
   return (
