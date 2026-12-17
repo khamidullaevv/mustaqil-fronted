@@ -8,6 +8,18 @@
     "progress": "Taraqqi",
     "leaderboard": "Reyting"
   },
+  "auth": {
+    "register": "Ro'yxatdan o'tish",
+    "username": "Foydalanuvchi nomi",
+    "email": "Email",
+    "password": "Parol",
+    "register_button": "Akkaunt yaratish",
+    "login_link": "Allaqa akkauntingiz bormi? Kirish"
+  },
+  "validation": {
+    "username_required": "Foydalanuvchi nomi majburiy",
+    "password_min": "Parol kamida 8 ta belgi bo'lishi kerak"
+  },
   "common": {
     "loading": "Yuklanmoqda...",
     "error": "Xatolik yuz berdi"

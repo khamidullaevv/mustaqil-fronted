@@ -8,6 +8,7 @@ import {Providers} from '@/components/providers';
 import {AuthProvider} from '@/context/auth-context';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
+import { Toaster } from '@/components/ui/toaster';
 
 import uzMessages from '@/messages/uz.json';
 import ruMessages from '@/messages/ru.json';
@@ -49,6 +50,7 @@ export default async function LocaleLayout({
 
   return (
     <Providers locale={locale} messages={messages[locale]}>
+      <Toaster />
       <Suspense fallback={null}>
         <AuthProvider>
           <div className="flex flex-col min-h-screen bg-background">

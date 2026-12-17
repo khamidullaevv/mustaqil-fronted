@@ -2,8 +2,7 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  partialPrefetching: false,
   turbopack: {
     rules: {
       "*.css": {

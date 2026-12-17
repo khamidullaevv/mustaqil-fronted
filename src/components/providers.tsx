@@ -2,7 +2,7 @@
 
 import { NextIntlClientProvider } from 'next-intl';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,7 +20,7 @@ export function Providers({
 }: {
   children: ReactNode;
   locale: string;
-  messages: any;
+  messages: ComponentProps<typeof NextIntlClientProvider>['messages'];
 }) {
   return (
     <QueryClientProvider client={queryClient}>
