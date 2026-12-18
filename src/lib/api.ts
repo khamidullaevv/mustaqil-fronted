@@ -143,6 +143,10 @@ export async function getLeaderboard(): Promise<{
   );
 }
 
+export async function getHealth(): Promise<{ status: string }> {
+  return request<{ status: string }>('/api/health/');
+}
+
 export type {
   AnswerOption,
   AuthResponse,
