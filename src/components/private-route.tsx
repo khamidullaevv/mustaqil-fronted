@@ -11,14 +11,15 @@ interface PrivateRouteProps {
 }
 
 export function PrivateRoute({ children, locale }: PrivateRouteProps) {
-  const { isAuthenticated } = useAuth();
-  const router = useRouter();
+const { isAuthenticated, isLoading } = useAuth();
+const router = useRouter();
 
-  useEffect(() => {
-    if (!isAuthenticated) {
-      router.push(`/${locale}/login`);
-    }
-  }, [isAuthenticated, router, locale]);
+useEffect(() => {
+  if (!isAuthenticated) {
+    router.push(`/${locale}/login`);
+  }
+}, [isAuthenticated, router, locale]);
 
-  return <>{children}</>;
+  if (isLoading) return null;
+return <>{children}</>;
 }
