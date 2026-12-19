@@ -1,5 +1,6 @@
+'use client';
+
 import { useQuery } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import { getTopics } from '@/lib/api';
 import { Topic } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,10 +11,9 @@ import Link from 'next/link';
 export default function SubjectTopicsPage({
   params,
 }: {
-  params: { slug: string };
+  params: { locale: string; slug: string };
 }) {
-  const router = useRouter();
-  const { locale } = router;
+  const { locale } = params;
   const { data, isLoading, isError } = useQuery({
     queryKey: ['topics', params.slug],
     queryFn: () => getTopics(params.slug),
@@ -30,7 +30,7 @@ export default function SubjectTopicsPage({
         <div className='h-6 bg-zinc-200 rounded' />
       </div>
     );
-  );
+  }
 
   if (isError || !data) {
     return (
@@ -41,13 +41,13 @@ export default function SubjectTopicsPage({
     );
   }
 
-  const subjectName = data.subject_name || params.slug;
+  const subjectName = params.slug;
   const topics = data.topics || [];
 
   return (
     <div className='p-6 max-w-2xl'>
       <Link
-        href={\`/\${locale}/subjects\`}
+        href={('/' + locale + '/subjects')}
         className='inline-flex items-center gap-2 text-sm text-primary hover:text-primary-foreground mb-6'
       >
         <svg
@@ -90,4 +90,3 @@ export default function SubjectTopicsPage({
     </div>
   );
 }
-ENDFILE
